@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#080d18" />
+    <meta name="description" content="Neon Courier — a fast, keyboard-friendly arcade game built with vanilla JavaScript." />
+    <title>Neon Courier — Arcade Run</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="styles.css" />
+    <script src="game.js" defer></script>
+  </head>
+  <body>
+    <main class="page-shell">
+      <header class="topbar">
+        <a class="brand" href="#top" aria-label="Neon Courier home">
+          <span class="brand-mark" aria-hidden="true"><span></span><span></span><span></span></span>
+          <span>ARC<span class="brand-accent">/</span>LAB</span>
+        </a>
+        <div class="topbar-right">
+          <span class="live-indicator"><i></i> ARCADE ONLINE</span>
+          <a class="source-link" href="README.md">ABOUT THE BUILD <span aria-hidden="true">↗</span></a>
+        </div>
+      </header>
+
+      <section class="intro" id="top" aria-labelledby="game-title">
+        <div class="intro-copy">
+          <p class="eyebrow"><span>01</span> &nbsp; NIGHT SHIFT // CITY GRID</p>
+          <h1 id="game-title">Neon<br /><em>Courier</em></h1>
+          <p class="intro-text">Grab the data. Dodge the drones.<br />How long can you keep the signal alive?</p>
+        </div>
+        <div class="mission-card" aria-label="Mission briefing">
+          <div class="mission-card-head"><span>MISSION</span><span class="mission-id">NC-07</span></div>
+          <p>Route a clean signal<br />through the blackout zone.</p>
+          <div class="mission-meta"><span>OBJECTIVE</span><strong>COLLECT + SURVIVE</strong></div>
+        </div>
+      </section>
+
+      <section class="game-layout" aria-label="Neon Courier game">
+        <div class="game-column">
+          <div class="game-frame">
+            <div class="frame-topline" aria-hidden="true"><span>NC // SIMULATION</span><span>SECTOR 07 · 03:48 AM</span></div>
+            <div class="canvas-wrap">
+              <canvas id="game-canvas" width="900" height="560" aria-label="Neon Courier game canvas. Use arrow keys or WASD to move, and collect cyan data cores while avoiding red drones." role="img"></canvas>
+              <div class="screen-overlay" id="screen-overlay">
+                <div class="overlay-card">
+                  <span class="overlay-kicker" id="overlay-kicker">READY WHEN YOU ARE</span>
+                  <h2 id="overlay-title">Run the<br /><span>night shift.</span></h2>
+                  <p id="overlay-copy">Collect cyan data cores and stay clear of the red patrol drones.</p>
+                  <button class="button button-primary" id="overlay-button" type="button">Start run <span aria-hidden="true">→</span></button>
+                  <p class="overlay-hint">MOVE WITH <kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> OR ARROW KEYS</p>
+                </div>
+              </div>
+            </div>
+            <div class="frame-bottomline" aria-hidden="true"><span><i class="cyan-dot"></i> LINK STABLE</span><span>BUILD 1.0.7</span></div>
+          </div>
+
+          <div class="control-row">
+            <div class="control-hint"><span class="keycap">W</span><span class="keycap">A</span><span class="keycap">S</span><span class="keycap">D</span><span class="hint-label">or arrow keys to move</span></div>
+            <div class="action-buttons">
+              <button class="button button-quiet" id="pause-button" type="button" disabled>Pause <span class="keycap keycap-small">SPACE</span></button>
+              <button class="button button-primary" id="start-button" type="button">Start run <span aria-hidden="true">→</span></button>
+            </div>
+          </div>
+
+          <div class="touch-controls" aria-label="Touch controls">
+            <button class="touch-button touch-up" type="button" data-key="up" aria-label="Move up">↑</button>
+            <button class="touch-button touch-left" type="button" data-key="left" aria-label="Move left">←</button>
+            <button class="touch-button touch-down" type="button" data-key="down" aria-label="Move down">↓</button>
+            <button class="touch-button touch-right" type="button" data-key="right" aria-label="Move right">→</button>
+            <span class="touch-label">TOUCH TO STEER</span>
+          </div>
+        </div>
+
+        <aside class="side-panel" aria-label="Run statistics and instructions">
+          <section class="stats-card">
+            <div class="panel-label"><span>RUN TELEMETRY</span><span class="panel-dash"></span></div>
+            <div class="stat-block stat-main">
+              <span class="stat-label">CURRENT SCORE</span>
+              <strong id="score-value" aria-live="polite">0000</strong>
+              <span class="stat-unit">PTS</span>
+            </div>
+            <div class="stat-grid">
+              <div class="stat-block">
+                <span class="stat-label">BEST RUN</span>
+                <strong id="best-value">0000</strong>
+              </div>
+              <div class="stat-block">
+                <span class="stat-label">HULL INTEGRITY</span>
+                <strong id="lives-value" class="lives-value" aria-label="3 lives">♥ ♥ ♥</strong>
+              </div>
+            </div>
+            <div class="level-row"><span>THREAT LEVEL</span><strong id="level-value">01 <i> / LOW</i></strong></div>
+            <div class="level-track"><span id="level-bar"></span></div>
+          </section>
+
+          <section class="legend-card">
+            <div class="panel-label"><span>FIELD GUIDE</span><span class="panel-dash"></span></div>
+            <div class="legend-item"><span class="legend-icon core-icon"><i></i></span><div><strong>Data core</strong><small>Collect for +25 points</small></div><b>+25</b></div>
+            <div class="legend-item"><span class="legend-icon drone-icon"><i></i></span><div><strong>Patrol drone</strong><small>Avoid — costs one hull</small></div><b class="danger-text">−1</b></div>
+          </section>
+
+          <div class="tip-card">
+            <span class="tip-symbol" aria-hidden="true">✳</span>
+            <p><strong>Courier tip</strong><br />Keep moving. The grid gets faster the longer you survive.</p>
+          </div>
+        </aside>
+      </section>
+
+      <footer class="footer">
+        <span>DESIGNED TO PLAY. BUILT TO LEARN.</span>
+        <span>VANILLA JS <i>·</i> CANVAS API <i>·</i> NO GAME ASSETS</span>
+      </footer>
+    </main>
+  </body>
+</html>
