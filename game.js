@@ -482,6 +482,13 @@ for (const area of document.querySelectorAll(".touch-controls, .canvas-wrap")) {
   }
 }
 
+// iOS long-press selection rokne ke liye touch ka default action band karo
+for (const button of document.querySelectorAll(".touch-button")) {
+  for (const type of ["touchstart", "touchmove", "touchend"]) {
+    button.addEventListener(type, (event) => event.preventDefault(), { passive: false });
+  }
+}
+
 ui.overlayButton.addEventListener("click", () => {
   if (state === "paused") pauseRun();
   else beginRun();
