@@ -171,3 +171,14 @@ kbd { display: inline-grid; place-items: center; min-width: 18px; height: 17px; 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; animation-duration: .01ms !important; }
 }
+
+/* Arrow daba kar rakhne par text/photo jaisa select na ho */
+.touch-controls, .canvas-wrap {
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-touch-callout: none;
+}
+.touch-button {
+  touch-action: none;
+  -webkit-tap-highlight-color: transparent;
+}

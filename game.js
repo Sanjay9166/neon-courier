@@ -475,6 +475,13 @@ for (const button of document.querySelectorAll(".touch-button")) {
   button.addEventListener("lostpointercapture", release);
 }
 
+// Long press par browser ka menu/selection band karo
+for (const area of document.querySelectorAll(".touch-controls, .canvas-wrap")) {
+  for (const type of ["contextmenu", "selectstart", "dragstart"]) {
+    area.addEventListener(type, (event) => event.preventDefault());
+  }
+}
+
 ui.overlayButton.addEventListener("click", () => {
   if (state === "paused") pauseRun();
   else beginRun();
